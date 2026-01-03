@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h1>Doctor Dashboard</h1>
+<p>Manage your appointments</p>
+
+{% if appointments %}
+    <div class="dashboard-grid">
+        {% for appointment in appointments %}
+            <div class="card">
+                <h3>Patient: {{ appointment.patient.username }}</h3>
+                <p><strong>Status:</strong> <span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span></p>
+                <p><strong>Description:</strong> {{ appointment.description }}</p>
+                {% if appointment.appointment_time %}
+                    <p><strong>Time:</strong> {{ appointment.appointment_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                {% endif %}
+                
+                <hr>
+                
+                {% if appointment.status == 'Pending' %}
+                    <form action="{{ url_for('main.appointment_action', appointment_id=appointment.id) }}" method="POST">
+                        <div class="form-group">
+                            <label>Allot Time:</label>
+                            <input type="datetime-local" name="time" class="form-control" required>
+                        </div>
+                        <button type="submit" name="action" value="approve" class="btn btn-success">Approve & Allot Time</button>
+                        <button type="submit" name="action" value="deny" class="btn btn-danger" style="margin-left: 10px;">Deny</button>
+                    </form>
+                {% else %}
+                    <p class="text-muted">Action taken.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>No appointments requested yet.</p>
+{% endif %}
+{% endblock %}

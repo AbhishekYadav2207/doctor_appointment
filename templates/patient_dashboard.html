@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h1>Patient Dashboard</h1>
+
+<div class="card" style="margin-bottom: 2rem;">
+    <h3>Find a Doctor</h3>
+    <form method="GET" class="search-bar">
+        <input type="text" name="search" class="form-control" placeholder="Search by Location or Doctor ID..." value="{{ search_query if search_query else '' }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+        {% if search_query %}
+            <a href="{{ url_for('main.patient_dashboard') }}" class="btn btn-danger">Clear</a>
+        {% endif %}
+    </form>
+
+    {% if search_query %}
+        <h4>Search Results</h4>
+        {% if doctors %}
+            <div class="dashboard-grid">
+                {% for doctor in doctors %}
+                    <div class="card">
+                        <h3>Dr. {{ doctor.user.username }}</h3>
+                        <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+                        <p><strong>Location:</strong> {{ doctor.location }}</p>
+                        <a href="{{ url_for('main.book_appointment', doctor_id=doctor.id) }}" class="btn btn-primary btn-block">Book Appointment</a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No doctors found matching your criteria.</p>
+        {% endif %}
+    {% endif %}
+</div>
+
+<h2>My Appointments</h2>
+{% if my_appointments %}
+    <div class="dashboard-grid">
+        {% for appointment in my_appointments %}
+            <div class="card">
+                <h3>Dr. {{ appointment.doctor.user.username }}</h3>
+                <p><strong>Status:</strong> <span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span></p>
+                <p><strong>My Reason:</strong> {{ appointment.description }}</p>
+                {% if appointment.appointment_time %}
+                    <p><strong>Allotted Time:</strong> {{ appointment.appointment_time.strftime('%Y-%m-%d %H:%M') }}</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You haven't booked any appointments yet.</p>
+{% endif %}
+{% endblock %}

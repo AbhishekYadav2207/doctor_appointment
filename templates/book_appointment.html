@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card" style="max-width: 600px;">
+        <h2>Book Appointment</h2>
+        <p>with Dr. {{ doctor.user.username }} ({{ doctor.specialization }})</p>
+        <form method="POST">
+            <div class="form-group">
+                <label>Reason for visit / Symptoms</label>
+                <textarea name="description" class="form-control" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Request Appointment</button>
+            <a href="{{ url_for('main.patient_dashboard') }}" class="btn btn-danger btn-block" style="margin-top: 10px; background-color: #95a5a6;">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
